@@ -79,11 +79,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1785206399,
-        "narHash": "sha256-UHLAzaeLYyXXVFMdqSvfHFbRL0iRuH/Q6KcCh2aIYLo=",
+        "lastModified": 1787275201,
+        "narHash": "sha256-yCChdtQ0jEC50/zF+z4pddT7laMyHAcrgqBNR1TBNWk=",
         "owner": "unpins",
         "repo": "nix-lib",
-        "rev": "52fb63fc6588bac7592342354b0cb8d3165bb5a4",
+        "rev": "70a22af0b7baece75c7ab8e4cb2e14785819ae9f",
         "type": "github"
       },
       "original": {
