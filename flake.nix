@@ -705,10 +705,8 @@
               # coreutils-static, which links gmp-with-cxx-static, whose host
               # gen-tool fails CC_FOR_BUILD on darwin (vanilla cc wrapper drives
               # ELF ld.lld, can't emit a runnable Mach-O). The fix is the same
-              # CC_FOR_BUILD=$CC used elsewhere (+ --disable-fat/--disable-
-              # assembly: gmp's x86_64 mpn asm emits a rel8 branch ld64.lld
-              # rejects, generic C mpn is identical). The point is to keep it
-              # SCOPED to imagemagick's delegate coreutils: applying it set-wide
+              # CC_FOR_BUILD=$CC used elsewhere, over nix-lib's gmp fix. The
+              # point is to keep it SCOPED to imagemagick's delegate coreutils: applying it set-wide
               # overrides a darwin stdenv requisite and forks the base bootstrap
               # → an uncached gnutar-1.35 whose test 155 (time01.at) fails on the
               # macos-14 arm64 runner. Scoped here, the stdenv's own gmp/coreutils
@@ -716,10 +714,7 @@
               # the cached catalog build. Same principle as fastfetch's sqlite arg.
               imagemagick = (imagemagickOverlay final prev).imagemagick.override {
                 coreutils = prev.coreutils.override {
-                  gmp = withDarwinBuildCC (prev.gmp.overrideAttrs (o: {
-                    configureFlags = (o.configureFlags or [ ])
-                      ++ [ "--disable-fat" "--disable-assembly" ];
-                  }));
+                  gmp = withDarwinBuildCC (unpins-lib.lib.nativeFixes.gmp prev);
                 };
               };
             }
