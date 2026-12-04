@@ -45,6 +45,10 @@
     unpins-lib.lib.mkStandaloneFlake {
       inherit self;
       name = "fastfetch";
+      # fastfetch is MIT; on Linux libddcutil (GPL-2.0-or-later) together with
+      # Apache-2.0 (ImageMagick, vulkan-loader) and chafa (LGPL-3.0-or-later)
+      # makes the binary GPL-3.0-or-later.
+      license = "GPL-3.0-or-later";
       # Build fastfetch + its whole pkgsStatic dep closure (glib/GObject,
       # imagemagick, chafa, vulkan-loader, ocl-icd, dconf, wayland, ddcutil, …)
       # through the unpin-llvm engine: every object LLVM bitcode, whole-program
