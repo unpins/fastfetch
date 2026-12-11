@@ -389,6 +389,7 @@
             pname = "graphicsgd-dlopen-static";
             version = "07c79b4";
             src = graphicsgd-src;
+            meta.license = [ "MIT" ];
             sourceRoot = "source/startup/internal/dlopen";
             nativeBuildInputs = [ pkgs.xxd ];
             patches = [
@@ -853,6 +854,8 @@
           # that still-open `-x c` scope, so clang tries to *compile* crt1.o
           # (-Werror,-Wnull-character on its ELF bytes).
           postInstall = "";
+          # Linked in by path (NIX_LDFLAGS), not through buildInputs.
+          passthru = (old.passthru or { }) // { unpinComponents = [ dconfStatic tlsTrampoline ]; };
           propagatedBuildInputs = builtins.filter
             (x: !(builtins.elem (x.pname or x.name or "") dropDeps))
             (old.propagatedBuildInputs or [ ]);
@@ -998,6 +1001,8 @@
         ((p.fastfetch.override { python3 = pkgs.buildPackages.python3; }).overrideAttrs (old: {
           # No wrapProgram (see the useDlopen branch).
           postInstall = "";
+          # Linked in by path (NIX_LDFLAGS), not through buildInputs.
+          passthru = (old.passthru or { }) // { unpinComponents = [ dconfStatic ]; };
           propagatedBuildInputs = builtins.filter
             (x: !(builtins.elem (x.pname or x.name or "") dropDeps))
             (old.propagatedBuildInputs or [ ]);
